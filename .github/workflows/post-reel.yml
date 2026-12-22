@@ -34,7 +34,11 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
         run: python scripts/post_reel.py
 
+      # if: always() so a FAILED post still commits its move into failed/.
+      # Without this the quarantine never persisted and the same bad file
+      # was retried every day (0509_specific.jpg, Oct-Dec 2026).
       - name: Commit archive move
+        if: always()
         run: |
           git config user.name "reel-bot"
           git config user.email "actions@github.com"
